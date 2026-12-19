@@ -1,0 +1,258 @@
+{
+  "checkpoint": "fasterrcnn_resnet50_fpn.pth",
+  "split": "valid",
+  "signature": {
+    "checkpoint_sha256": "28a4c517b8e8afa02cb99cd26a5cc4453da14cd3d3e9da8ab56233cc56251e83",
+    "split": "valid",
+    "inputs": {
+      "annotations_sha256": "484c78eb181f75cec99fb9f1ffefa9a896cede6bb5ae8e3e21647dd84b0c9afe",
+      "images_sha256": "d55ebcac0d396c95ee00a95d571941963dec2afc7eb5bb163b86f61e688c4f85"
+    },
+    "settings": {
+      "min_size": 800,
+      "max_size": 1333,
+      "box_score_thresh": 0.001,
+      "box_nms_thresh": 0.5,
+      "box_detections_per_img": 100,
+      "batch_size": 1,
+      "precision": "float32",
+      "frozen_batch_norm_eps": 1e-05,
+      "selection": "validation COCO AP50:95; ties AP50 then filename",
+      "operating_point_iou": 0.5,
+      "confidence_grid": [
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.3,
+        0.35,
+        0.4,
+        0.45,
+        0.5,
+        0.55,
+        0.6,
+        0.65,
+        0.7,
+        0.75,
+        0.8,
+        0.85,
+        0.9,
+        0.95
+      ]
+    },
+    "torch": "2.5.1+cu121",
+    "torchvision": "0.20.1+cu121",
+    "device": "cuda",
+    "image_count": 8,
+    "code": {
+      "metrics.py": "9923bd5fa7d8909243a3e3eaf775e2c609e18db17204cb44fc4f75ddf55a064d",
+      "run_evaluation.py": "1ff1f5727484252dce661c51a2d6bec5f2c15d86d820963f55eb2e33b4411b63"
+    }
+  },
+  "coco": {
+    "map": 0.3285331779413704,
+    "map_50": 0.6020568954486903,
+    "map_75": 0.3080349973886781,
+    "map_small": 0.19928353641739874,
+    "map_medium": 0.21971784585582105,
+    "map_large": 0.7243564356435643,
+    "mar_1": 0.22398148148148145,
+    "mar_10": 0.4084259259259259,
+    "mar_100": 0.4156481481481481,
+    "mar_small": 0.3068181818181818,
+    "mar_medium": 0.36933333333333335,
+    "mar_large": 0.7233333333333334
+  },
+  "per_class": [
+    {
+      "id": 1,
+      "name": "big bus",
+      "support": 1,
+      "map": 0.8999999999999999,
+      "map_50": 0.9999999999999999
+    },
+    {
+      "id": 2,
+      "name": "big truck",
+      "support": 5,
+      "map": 0.362046204620462,
+      "map_50": 0.9669966996699667
+    },
+    {
+      "id": 3,
+      "name": "bus-l-",
+      "support": 0,
+      "map": null,
+      "map_50": null
+    },
+    {
+      "id": 4,
+      "name": "bus-s-",
+      "support": 0,
+      "map": null,
+      "map_50": null
+    },
+    {
+      "id": 5,
+      "name": "car",
+      "support": 60,
+      "map": 0.32634974899234925,
+      "map_50": 0.7560029229705447
+    },
+    {
+      "id": 6,
+      "name": "mid truck",
+      "support": 1,
+      "map": 0.0,
+      "map_50": 0.0
+    },
+    {
+      "id": 7,
+      "name": "small bus",
+      "support": 0,
+      "map": null,
+      "map_50": null
+    },
+    {
+      "id": 8,
+      "name": "small truck",
+      "support": 12,
+      "map": 0.3467630418504036,
+      "map_50": 0.593123387969049
+    },
+    {
+      "id": 9,
+      "name": "truck-l-",
+      "support": 8,
+      "map": 0.208210405946255,
+      "map_50": 0.3020852085208521
+    },
+    {
+      "id": 10,
+      "name": "truck-m-",
+      "support": 4,
+      "map": 0.6339462517680339,
+      "map_50": 0.7878359264497877
+    },
+    {
+      "id": 11,
+      "name": "truck-s-",
+      "support": 3,
+      "map": 0.00374037403740374,
+      "map_50": 0.012467913458012465
+    },
+    {
+      "id": 12,
+      "name": "truck-xl-",
+      "support": 2,
+      "map": 0.17574257425742573,
+      "map_50": 1.0
+    }
+  ],
+  "at_0_5": {
+    "confidence_threshold": 0.5,
+    "iou_threshold": 0.5,
+    "tp": 63,
+    "fp": 32,
+    "fn": 33,
+    "precision": 0.6631578947368421,
+    "recall": 0.65625,
+    "f1": 0.6596858638743456,
+    "per_class": {
+      "1": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "2": {
+        "tp": 5,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.8333333333333334,
+        "recall": 1.0,
+        "f1": 0.9090909090909091
+      },
+      "3": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0
+      },
+      "5": {
+        "tp": 43,
+        "fp": 16,
+        "fn": 17,
+        "precision": 0.7288135593220338,
+        "recall": 0.7166666666666667,
+        "f1": 0.7226890756302521
+      },
+      "6": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "8": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 7,
+        "precision": 1.0,
+        "recall": 0.4166666666666667,
+        "f1": 0.5882352941176471
+      },
+      "9": {
+        "tp": 3,
+        "fp": 4,
+        "fn": 5,
+        "precision": 0.42857142857142855,
+        "recall": 0.375,
+        "f1": 0.4
+      },
+      "10": {
+        "tp": 4,
+        "fp": 8,
+        "fn": 0,
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "f1": 0.5
+      },
+      "11": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 3,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "12": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    }
+  },
+  "latency": {
+    "mean_ms": 1120.022712500031,
+    "median_ms": 1111.84300000059,
+    "p95_ms": 1242.2363449992188,
+    "total_inference_loop_seconds": 11.057586700000684,
+    "peak_cuda_allocated_mb": 527.701171875
+  },
+  "unsupported_predictions": {
+    "at_inference_floor": 0,
+    "at_confidence_0_5": 0,
+    "max_score": null
+  },
+  "predictions_sha256": "57043ee165aa547595d34993df6c6cbbab2abc1cb22204c896c2a89a1d67c855"
+}

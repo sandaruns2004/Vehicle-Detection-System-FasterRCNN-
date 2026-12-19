@@ -1,0 +1,33 @@
+{
+  "min_size": 800,
+  "max_size": 1333,
+  "box_score_thresh": 0.001,
+  "box_nms_thresh": 0.5,
+  "box_detections_per_img": 100,
+  "batch_size": 1,
+  "precision": "float32",
+  "frozen_batch_norm_eps": 1e-05,
+  "selection": "validation COCO AP50:95; ties AP50 then filename",
+  "operating_point_iou": 0.5,
+  "confidence_grid": [
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95
+  ]
+}

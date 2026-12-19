@@ -1,0 +1,18 @@
+{
+  "model.ipynb": "734bc9d60928e3308c5d988b322316bcced7308b10ae8f176543f60f5ea6cd84",
+  "Scratch.ipynb": "38abeae66b94e3668fa285ac9b63e65b8461051bc10159a75837b4b804c3659c",
+  "testing.ipynb": "667707e9703ca86d57926cc7f0bf1ef18a96b4a2eff4afb78ad25c5c8f6cf14c",
+  "version_2.ipynb": "a3debd154bba2ef52f0a01f9c49d9fae9ebef8d2e831d8b408f885e9fdb8cd5c",
+  "version_3.ipynb": "5ba6070ae3fac887ced0f7799fbee75964c50f3905669b21c7ebd12f298570a8",
+  "version_5.ipynb": "44bf994a9c1b48eebc167e51a1388f6fb0024a60861fd4d1777cc27c7df2d63d",
+  "version_6.ipynb": "37dae63b86234e2284c5a5626d174db06420c0aa0855d6fdca2937851b4547b0",
+  "fasterrcnn_resnet50_fpn.pth": "28a4c517b8e8afa02cb99cd26a5cc4453da14cd3d3e9da8ab56233cc56251e83",
+  "fasterrcnn_resnet50_fpn_v2.pth": "d49951a2f08ea61bd92e850b546ad3096e669140fd48419a9f2d442251187737",
+  "fasterrcnn_resnet50_fpn_v3.pth": "9258b6243a6b6441c6520574dc1eb27381efd1629e51f9213df7d10c3eedafd7",
+  "fasterrcnn_resnet50_fpn_v4.pth": "f83dc9e263dd87bbee86d6fee3eace529348845f5ab50fec0004d9926c0ea802",
+  "fasterrcnn_resnet50_fpn_v5.pth": "78c797dba8bc89e20decabe4ede957e8dcb73190ff235cb0484689a1902ab73d",
+  "fasterrcnn_resnet50_fpn_v6.pth": "49042bd38b6678af80b27c934f7b7faded0f954f4f7502224aacc4b94db84696",
+  "dataset\\test\\_annotations.coco.json": "7587f2421bf25410dfad292b5b33d3883196e226e30dc3173532551ec3c24c7e",
+  "dataset\\train\\_annotations.coco.json": "454453fb542db013904507b974a78eb1d0868a14adb44a89556c91018e4ddbd1",
+  "dataset\\valid\\_annotations.coco.json": "484c78eb181f75cec99fb9f1ffefa9a896cede6bb5ae8e3e21647dd84b0c9afe"
+}

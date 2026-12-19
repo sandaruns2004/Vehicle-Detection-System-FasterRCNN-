@@ -1,0 +1,14 @@
+{
+  "python": "3.10.0",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "torch": "2.5.1+cu121",
+  "torchvision": "0.20.1+cu121",
+  "cuda_runtime": "12.1",
+  "device": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "packages": {
+    "numpy": "2.0.2",
+    "Pillow": "12.1.0",
+    "pycocotools": "2.0.11"
+  },
+  "started_utc": "2026-12-19T08:57:39.970463+00:00"
+}

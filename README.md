@@ -1,88 +1,90 @@
-# Vehicle Detection System Using Faster R-CNN 🚗🚌🚚
+# Vehicle Detection System Using Faster R-CNN
 
-This project implements an **image-based vehicle detection system** using the **Faster R-CNN** deep learning object detection algorithm.  
-The system is trained to **detect and classify 12 different types of vehicles** from a single image with bounding boxes.
+Image-based multi-class vehicle detection using PyTorch and `torchvision` **Faster R-CNN** with a **ResNet-50 + Feature Pyramid Network (FPN)** backbone.
 
----
-
-## 📌 Project Objective
-
-The main objective of this project is to accurately detect **multiple vehicle categories** in road images using a **Faster R-CNN model**, providing precise localization and classification.
+> **Project status:** Working research prototype with 6 saved checkpoints and an interactive Streamlit dashboard. Standard COCO mAP comparison across all checkpoints is still in progress — see [docs/README.md](docs/README.md) for the full audit, dataset findings, and experiment history.
 
 ---
 
-## 🚘 Vehicle Classes Detected
+## Vehicle Classes
 
-The model detects the following **12 vehicle types**:
+The dataset defines 12 vehicle classes (`1`–`12`), plus `0` (`background`). Existing checkpoints use a 14-output head (`13` is an unused extra slot preserved for checkpoint compatibility).
 
-| Class ID | Vehicle Type |
-|--------|--------------|
-| 1 | Big Bus |
-| 2 | Big Truck |
-| 3 | Bus-L |
-| 4 | Bus-S |
-| 5 | Car |
-| 6 | Mid Truck |
-| 7 | Small Bus |
-| 8 | Small Truck |
-| 9 | Truck-L |
-| 10 | Truck-M |
-| 11 | Truck-S |
-| 12 | Truck-XL |
+| Class ID | Vehicle Type | Class ID | Vehicle Type |
+|---|---|---|---|
+| 1 | `big bus` | 7 | `small bus` |
+| 2 | `big truck` | 8 | `small truck` |
+| 3 | `bus-l-` | 9 | `truck-l-` |
+| 4 | `bus-s-` | 10 | `truck-m-` |
+| 5 | `car` | 11 | `truck-s-` |
+| 6 | `mid truck` | 12 | `truck-xl-` |
 
 ---
 
-## 🧠 Model Used
+## Quick Start
 
-- **Algorithm**: Faster R-CNN  
-- **Backbone Network**: ResNet-50 with Feature Pyramid Network (FPN)  
-- **Task**: Multi-class vehicle detection in images  
+### 1. Install dependencies
 
-Faster R-CNN uses a **Region Proposal Network (RPN)** to identify possible object regions and then classifies each region into one of the vehicle categories.
-
----
-
-## 🗂 Project Structure
-
+```bash
+pip install -r requirements.txt
 ```
-dataset/ # Vehicle image dataset
-fasterrcnn_resnet50_fpn.pth # Trained Faster R-CNN model
-model.ipynb # Model loading and inspection
-testing.ipynb # Image detection testing
-test1.jpg
-test2.jpg
-test3.jpg
-test4.jpg
-model_layers.txt # Model architecture details
-README.md
+
+### 2. Launch the Streamlit Web Dashboard
+
+```bash
+streamlit run app/streamlit_app.py
 ```
----
 
-## 📷 Detection Output
-- Bounding boxes are drawn around detected vehicles   
-- Each box is labeled with:
-  - Vehicle class name   
-  - Confidence score   
-The system can detect **multiple vehicles of different types in a single image**.
+The dashboard lets you:
+- Switch between saved `.pth` checkpoints in `models/` and CPU/CUDA
+- Upload an image or test on `examples/test1.jpg`–`test4.jpg`
+- Adjust confidence thresholds and filter vehicle classes
+- View class counts, inference latency, and download annotated PNGs or JSON results
 
----
+### 3. Run single-image CLI inference
 
-## 📓 Notebooks Description
-
-| Notebook | Description |
-|--------|------------|
-| `model.ipynb` | Loads the Faster R-CNN model and inspects layers |
-| `testing.ipynb` | Runs detection on test images and visualizes results |
----
-
-## 🛠 Applications
-- Traffic monitoring systems   
-- Smart city surveillance   
-- Intelligent transportation systems   
-
-
+```bash
+python -m src.vehicle_detection.predict examples/test1.jpg --threshold 0.5 --output reports/test1_pred.png
+```
 
 ---
-## 👤 Author
-Sandaru Nethmina Samarasekara
+
+## Repository Structure
+
+```text
+.
+├── app/
+│   └── streamlit_app.py          # Interactive Streamlit web dashboard
+├── src/vehicle_detection/
+│   ├── config.py                 # Authoritative class mapping & checkpoint discovery
+│   ├── model.py                  # Portable CPU/CUDA Faster R-CNN loader
+│   └── predict.py                # Single-image inference, annotation, and CLI
+├── evaluation/                   # Standard COCO evaluation & metric tests
+├── docs/                         # Full project audit & documentation (Phase 1–2)
+├── notebooks/archive/            # Historical training & testing notebooks
+├── models/                       # 6 saved Faster R-CNN checkpoints (original, v2–v6)
+├── examples/                     # Sample test images (test1.jpg ... test4.jpg)
+├── dataset/                      # COCO-format train / valid / test splits
+├── model_layers.txt              # Saved model architecture summary
+├── requirements.txt
+└── .gitignore
+```
+
+---
+
+## Documentation
+
+Start at [docs/README.md](docs/README.md) for:
+- [Project Summary](docs/PROJECT_SUMMARY.md)
+- [File Guide](docs/FILE_GUIDE.md)
+- [Experiment History](docs/EXPERIMENT_HISTORY.md)
+- [Dataset Report](docs/DATASET_REPORT.md)
+- [Evaluation Audit](docs/EVALUATION_AUDIT.md)
+- [Next Steps](docs/NEXT_STEPS.md)
+
+---
+
+## Author
+
+Sandaru Nethmina Samarasekara  
 GitHub: https://github.com/sandaruns2004
