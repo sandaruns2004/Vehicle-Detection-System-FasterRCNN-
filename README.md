@@ -2,8 +2,11 @@
 
 Image-based multi-class vehicle detection using PyTorch and `torchvision` **Faster R-CNN** with a **ResNet-50 + Feature Pyramid Network (FPN)** backbone.
 
-**Live CPU dashboard:** https://vehicle-detection-v6-sandaru.streamlit.app/
-Deployment branch: `codex/streamlit-v6-deploy`. [Hosted verification](docs/CLOUD_DEPLOYMENT.md).
+**[Open the live CPU dashboard](https://vehicle-detection-v6-sandaru.streamlit.app/)**
+
+The deployed code is merged into `main`. Streamlit currently follows
+`codex/streamlit-v6-deploy`; future changes to `main` require syncing that branch
+or changing the app's deployment source. [Hosted verification](docs/CLOUD_DEPLOYMENT.md).
 
 > **Project status:** Working research prototype with 6 saved checkpoints and an interactive Streamlit dashboard. Standard COCO mAP comparison across all checkpoints is deferred to suitable compute — see [docs/README.md](docs/README.md) for the full audit, dataset findings, and experiment history.
 
@@ -26,16 +29,41 @@ The dataset defines 12 vehicle classes (`1`–`12`), plus `0` (`background`). Ex
 
 ## Quick Start
 
-### 1. Install dependencies
+### 1. Clone the repository and retrieve weights
 
-```bash
-pip install -r requirements.txt
+Install Git, [Git LFS](https://git-lfs.com/), and Python 3.12. From PowerShell:
+
+```powershell
+git lfs install
+git clone --branch main https://github.com/sandaruns2004/Vehicle-Detection-System-FasterRCNN-.git vehicle-detection
+cd vehicle-detection
+git lfs pull --include="models/fasterrcnn_resnet50_fpn_v6.pth,examples/*"
 ```
 
-### 2. Launch the Streamlit Web Dashboard
+The app requires the actual v6 weights (~166 MB), not a small LFS pointer file.
+The research repository preserves all six original checkpoints and archived
+notebooks, so a normal LFS-enabled clone may download roughly 1 GB of model files.
+See [model provenance and checksum](docs/MODEL_CARD.md).
 
-```bash
-streamlit run app/streamlit_app.py
+### 2. Create an environment and install CPU dependencies
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r app/requirements.txt
+```
+
+`app/requirements.txt` pins the matched **CPU-only** PyTorch/torchvision wheels
+and the tested Streamlit server dependencies. Use this file for dashboard setup;
+the root requirements.txt also covers research/evaluation dependencies. On Linux
+or macOS, create the environment with `python3.12 -m venv .venv` and use
+`.venv/bin/python` in place of `.\.venv\Scripts\python.exe` below.
+
+### 3. Launch the Streamlit Web Dashboard
+
+Run from the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app/streamlit_app.py
 ```
 
 The dashboard lets you:
@@ -45,11 +73,15 @@ The dashboard lets you:
 - Click Detect vehicles to view counts and download annotated PNGs or JSON results
 - Reject oversized/corrupt uploads (10 MB, 4096 pixels per side, 4 million pixels total)
 
-### 3. Run single-image CLI inference
+### 4. Optional single-image CPU inference
 
-```bash
-python -m src.vehicle_detection.predict examples/test1.jpg --threshold 0.5 --output reports/test1_pred.png
+```powershell
+.\.venv\Scripts\python.exe -m src.vehicle_detection.predict examples/test1.jpg --checkpoint models/fasterrcnn_resnet50_fpn_v6.pth --device cpu --threshold 0.5 --output reports/test1_pred.png
 ```
+
+No GPU is needed. The dashboard loads v6 on CPU only and preserves its historical
+14-output head. v6 is a provisional default; no completed standard COCO comparison
+has established a best checkpoint. [Results and limitations](docs/RESULTS.md).
 
 ---
 
