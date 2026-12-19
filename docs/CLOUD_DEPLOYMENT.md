@@ -40,10 +40,11 @@ This verifies hosted functionality, not accuracy against ground truth or serving
 capacity under load. No GPU evaluation was run.
 
 The initial form reverted to Python 3.14; app settings were corrected to 3.12 and
-the resulting build log confirms the final runtime. Startup logs included ASGI
-static-file response errors before the successful interactive sample; this was
-not a model-loading failure. If those recur for users, inspect Streamlit server
-dependency compatibility rather than treating the model as GPU-dependent.
+the resulting build log confirms the final runtime. The first build's unconstrained
+Starlette 1.11.2 / Uvicorn 0.58.0 stack produced ASGI static/media-response errors:
+inference and JSON succeeded, but rendered images/PNG delivery were affected.
+Deployment dependencies now pin the locally verified Starlette 0.50.0, Uvicorn
+0.40.0, AnyIO 4.12.1 and httptools 0.8.0 alongside Streamlit 1.58.0.
 
 The local Streamlit app tests and localhost health check already passed; no GPU
 benchmark is required for deployment. See DEPLOYMENT.md for resource limits and
