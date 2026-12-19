@@ -108,8 +108,10 @@ Next actions in order:
    checkpoint metadata and the extra output-head design deliberately.
 
 v6 remains a provisional default, not a measured winner. The 67.77% saved figure is
-historical custom IoU matching, not standard mAP. Phase 7 is prepared locally but
-not publicly deployed or load-tested. See RESULTS.md and DEPLOYMENT.md.
+historical custom IoU matching, not standard mAP. Phase 7 is now deployed at
+https://vehicle-detection-v6-sandaru.streamlit.app/ and a hosted CPU sample plus
+JSON export passed. Concurrent serving capacity is not load-tested. See
+CLOUD_DEPLOYMENT.md, RESULTS.md and DEPLOYMENT.md.
 
 Verification completed: five inference-package pytest tests passed (one CPU sample
 inference), seven synthetic metric tests passed, ten Python files compiled, TOML

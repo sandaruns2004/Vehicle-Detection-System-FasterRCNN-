@@ -112,11 +112,11 @@ def main():
         else:
             st.info("No vehicles detected with the current settings.")
         st.download_button("Download annotated PNG", buffer.getvalue(),
-                           file_name=f"{label}_v6_detected.png", mime="image/png")
+                           file_name=f"{label}_v6_detected.png", mime="image/png", on_click="ignore")
         st.download_button("Download detections JSON",
                            json.dumps({"checkpoint": CHECKPOINT.name, "threshold": threshold,
                                        **result.to_dict()}, indent=2),
-                           file_name=f"{label}_v6_detections.json", mime="application/json")
+                           file_name=f"{label}_v6_detections.json", mime="application/json", on_click="ignore")
 
 if __name__ == "__main__":
     main()

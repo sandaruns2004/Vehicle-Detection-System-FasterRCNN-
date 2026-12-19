@@ -36,8 +36,10 @@ The laptop GPU comparison was interrupted and must not be resumed here.
 - [CPU verification and reproduction](REPRODUCIBILITY.md)
 - [Streamlit deployment preparation](DEPLOYMENT.md)
 
-The app and deployment configuration exist. CPU compatibility checks are distinct
-from accuracy evaluation; public hosting and independent-source assessment remain pending.
+The CPU-only app is now hosted at https://vehicle-detection-v6-sandaru.streamlit.app/.
+A hosted sample prediction and JSON export were verified; independent-source
+accuracy assessment and serving-load validation remain pending. See
+[cloud deployment record](CLOUD_DEPLOYMENT.md).
 The dashboard is now v6-only and CPU-only, with upload validation, a single-entry
 model cache, serialized inference and explicit Detect vehicles action. Local app
 tests and a server health check are recorded in [deployment preparation](DEPLOYMENT.md).

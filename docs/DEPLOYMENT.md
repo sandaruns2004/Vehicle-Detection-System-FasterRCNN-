@@ -1,6 +1,10 @@
 # Streamlit deployment preparation
 
-## Ready locally; publication pending
+## Hosted deployment verified
+
+Live: https://vehicle-detection-v6-sandaru.streamlit.app/ — deployed from
+`codex/streamlit-v6-deploy`. A hosted test1.jpg CPU prediction completed and its
+JSON export was downloaded. See [cloud deployment record](CLOUD_DEPLOYMENT.md).
 
 Entrypoint: `app/streamlit_app.py`. The dashboard imports src/vehicle_detection/,
 loads only `models/fasterrcnn_resnet50_fpn_v6.pth` on CPU, and uses examples/ for samples.
@@ -16,7 +20,7 @@ CPU wheel index, NumPy 2.0.2, Pillow 12.1.0 and Streamlit 1.58.0. It takes prece
 over root requirements.txt for this entrypoint. Local app checks used Python 3.10;
 the cloud Python 3.12 installation still needs build/runtime verification.
 Verify dependency installation, CPU loading and a sample request
-before sharing the URL. No public deployment was performed by this task.
+before sharing a new deployment URL. The deployment above has completed its sample check.
 
 ## Model files and Git LFS
 

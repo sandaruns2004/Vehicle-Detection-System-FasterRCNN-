@@ -24,10 +24,26 @@ not stored. This confirms remote availability at check time, not future quota av
 
 ## Cloud status
 
-Deployment is not yet verified. Streamlit Community Cloud is waiting for account
-sign-in. After authentication, create the app with the settings above, inspect the
-build log, and confirm a repository sample completes CPU detection and both
-downloads appear. Do not call the deployment successful until the hosted app runs.
+Live dashboard: https://vehicle-detection-v6-sandaru.streamlit.app/
+
+The deployment was verified in the hosted browser. The build log confirms Python
+3.12.16 and `app/requirements.txt`, including torch 2.5.1+cpu, torchvision
+0.20.1+cpu and Streamlit 1.58.0. The cloud checkout materialized 1.09 GiB of LFS
+content successfully. All original models remain in the repository, but the app
+loads only v6. No secrets were required.
+
+Hosted sample: test1.jpg, confidence 0.50, all vehicle classes enabled. The actual
+v6 forward pass produced 9 detections: 6 cars, 1 big truck, 2 truck-xl- detections.
+The annotated image, class-count chart, detection table and PNG/JSON download
+controls rendered. The downloaded JSON records the v6 checkpoint and CPU device.
+This verifies hosted functionality, not accuracy against ground truth or serving
+capacity under load. No GPU evaluation was run.
+
+The initial form reverted to Python 3.14; app settings were corrected to 3.12 and
+the resulting build log confirms the final runtime. Startup logs included ASGI
+static-file response errors before the successful interactive sample; this was
+not a model-loading failure. If those recur for users, inspect Streamlit server
+dependency compatibility rather than treating the model as GPU-dependent.
 
 The local Streamlit app tests and localhost health check already passed; no GPU
 benchmark is required for deployment. See DEPLOYMENT.md for resource limits and

@@ -2,6 +2,9 @@
 
 Image-based multi-class vehicle detection using PyTorch and `torchvision` **Faster R-CNN** with a **ResNet-50 + Feature Pyramid Network (FPN)** backbone.
 
+**Live CPU dashboard:** https://vehicle-detection-v6-sandaru.streamlit.app/
+Deployment branch: `codex/streamlit-v6-deploy`. [Hosted verification](docs/CLOUD_DEPLOYMENT.md).
+
 > **Project status:** Working research prototype with 6 saved checkpoints and an interactive Streamlit dashboard. Standard COCO mAP comparison across all checkpoints is deferred to suitable compute — see [docs/README.md](docs/README.md) for the full audit, dataset findings, and experiment history.
 
 ---
