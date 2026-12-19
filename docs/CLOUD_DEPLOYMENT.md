@@ -46,6 +46,18 @@ inference and JSON succeeded, but rendered images/PNG delivery were affected.
 Deployment dependencies now pin the locally verified Starlette 0.50.0, Uvicorn
 0.40.0, AnyIO 4.12.1 and httptools 0.8.0 alongside Streamlit 1.58.0.
 
+After publishing these pins, a manual **Manage app → Reboot app** pulled and
+installed the update; the cloud build log confirmed the pinned versions and CPU
+wheels. The rebuilt app displayed the actual sample pixels and completed the
+same 9-detection CPU result. Both `test1_v6_detected.png` and
+`test1_v6_detections.json` were downloaded from the final hosted build. Results
+remained visible after each download with `on_click="ignore"`.
+
+Verified runtime commit: `f18ed5f` (subsequent documentation-only commits do not
+change that application configuration). This was a functional sample check, not
+a GPU benchmark or standard accuracy evaluation. Original model weights and
+notebooks were not changed.
+
 The local Streamlit app tests and localhost health check already passed; no GPU
 benchmark is required for deployment. See DEPLOYMENT.md for resource limits and
 remaining hosted checks.
