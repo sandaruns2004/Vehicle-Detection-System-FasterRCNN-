@@ -1,6 +1,6 @@
 # Issues and next steps
 
-Phases 1 and 2 are complete as a documentation and static/structural audit. Original files remain preserved. Runtime model evaluation, image decoding/visual review, refactoring, and deployment are outside this completed scope.
+Phases 1–2 documentation and Phase 4 reorganization are complete. The inference package and initial Streamlit dashboard exist. The following original issue register preserves the audit findings; the current completion update below takes precedence where implementation work has since progressed.
 
 ## Prioritized issue register
 
@@ -75,3 +75,43 @@ These unknowns do not prevent documentation or evaluation engineering, but they 
 - [ ] Execute models, reproduce metrics, or select the best checkpoint.
 - [ ] Change notebooks, weights, labels, or repository layout.
 - [ ] Publish a repository update or dashboard.
+
+## Current completion update
+
+Completed: phases 1–2 reports; archived notebooks and models in their organized
+locations; shared class mapping, portable CPU/CUDA loader, single-image inference;
+initial Streamlit dashboard; root requirements/README/ignore rules; lightweight
+results, v6 model card, reproduction and deployment guides; CPU-only inference and
+metric tests; project .streamlit/config.toml. Editor artifacts are already untracked.
+The interrupted full-run progress log was removed and an explanatory note preserves
+its status. Its setup JSON files and the original smoke artifacts remain intact.
+
+Phase 3 is **partial**: metric implementation and compatibility checks exist, but
+full COCO comparison, checkpoint selection and threshold tuning are uncompleted.
+The old evaluation runner still expects root-level weights and needs path updates
+before any future remote run. Do not run the six-model GPU comparison on this laptop.
+Do not run evaluation/write_reports.py without a completed comparison; the current
+RESULTS.md deliberately documents historical evidence instead.
+
+Next actions in order:
+
+1. Complete hosted dashboard acceptance checks and pin the host environment. The
+   dashboard now uses v6 on CPU only, validates image byte/pixel bounds and decoding,
+   bounds model caching to one entry, and serializes inference across sessions.
+2. Retrieve and verify v6 LFS bytes in a clean checkout; resolve artifact licensing,
+   source attribution and host resource capacity, then review publication separately.
+3. Adapt evaluation discovery/integrity paths to the reorganized layout on suitable
+   external compute. Rank by validation COCO AP50:95 and retain full per-class results.
+4. Recover source-video/class definitions and collect independent-source data with
+   enough rare-category examples. bus-l- has no current test support.
+5. Before new training, fix the v5 optimizer mismatch, non-finite-batch accounting,
+   checkpoint metadata and the extra output-head design deliberately.
+
+v6 remains a provisional default, not a measured winner. The 67.77% saved figure is
+historical custom IoU matching, not standard mAP. Phase 7 is prepared locally but
+not publicly deployed or load-tested. See RESULTS.md and DEPLOYMENT.md.
+
+Verification completed: five inference-package pytest tests passed (one CPU sample
+inference), seven synthetic metric tests passed, ten Python files compiled, TOML
+and local documentation links validated, and all original notebook/model/annotation
+digests matched. See REPRODUCIBILITY.md for the recorded verification details.

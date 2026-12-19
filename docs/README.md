@@ -1,6 +1,6 @@
-# Project audit: phases 1 and 2
+# Project documentation
 
-Audit date: 2026-12-19. Scope: reconstruct the existing project and audit its dataset and evaluation. Original notebooks, checkpoints, dataset, and root README are preserved.
+Audit date: 2026-12-19. Scope: reconstruct the existing project and audit its dataset and evaluation. This section records the original audit scope. The reorganized layout now keeps notebooks in notebooks/archive/, weights in models/, samples in examples/, inference in src/vehicle_detection/ and the dashboard in app/.
 
 ## Reading order
 
@@ -23,3 +23,23 @@ Findings come from the current notebook JSON source and saved outputs, dataset C
 No notebooks were executed, no model weights were deserialized, and no training or inference was run. Image bytes were hashed, but images were not decoded for a comprehensive visual/corruption audit. Dependency compatibility, checkpoint tensor contents, performance, and a working deployment remain unverified.
 
 The reports document the source as it stands. Saved notebook outputs and current source can diverge after edits or out-of-order execution. Checkpoint provenance is reconstructed from load/save cells, not proven by the filenames alone.
+
+## Current state after reorganization
+
+Phases 1–2 documentation and Phase 4 organization are complete. Historical
+notebooks and model bytes remain preserved. Standard evaluation code and an existing
+eight-image smoke result are available; full Phase 3 checkpoint ranking is deferred.
+The laptop GPU comparison was interrupted and must not be resumed here.
+
+- [Results: historical numbers, smoke check and caveats](RESULTS.md)
+- [Provisional v6 model card](MODEL_CARD.md)
+- [CPU verification and reproduction](REPRODUCIBILITY.md)
+- [Streamlit deployment preparation](DEPLOYMENT.md)
+
+The app and deployment configuration exist. CPU compatibility checks are distinct
+from accuracy evaluation; public hosting and independent-source assessment remain pending.
+The dashboard is now v6-only and CPU-only, with upload validation, a single-entry
+model cache, serialized inference and explicit Detect vehicles action. Local app
+tests and a server health check are recorded in [deployment preparation](DEPLOYMENT.md).
+The original phases 1–2 reports preserve historical findings and should be read
+with these current-state reports.

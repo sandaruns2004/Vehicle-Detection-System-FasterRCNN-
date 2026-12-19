@@ -2,7 +2,7 @@
 
 Image-based multi-class vehicle detection using PyTorch and `torchvision` **Faster R-CNN** with a **ResNet-50 + Feature Pyramid Network (FPN)** backbone.
 
-> **Project status:** Working research prototype with 6 saved checkpoints and an interactive Streamlit dashboard. Standard COCO mAP comparison across all checkpoints is still in progress — see [docs/README.md](docs/README.md) for the full audit, dataset findings, and experiment history.
+> **Project status:** Working research prototype with 6 saved checkpoints and an interactive Streamlit dashboard. Standard COCO mAP comparison across all checkpoints is deferred to suitable compute — see [docs/README.md](docs/README.md) for the full audit, dataset findings, and experiment history.
 
 ---
 
@@ -36,10 +36,11 @@ streamlit run app/streamlit_app.py
 ```
 
 The dashboard lets you:
-- Switch between saved `.pth` checkpoints in `models/` and CPU/CUDA
+- Use the v6 checkpoint on CPU with a single cached model
 - Upload an image or test on `examples/test1.jpg`–`test4.jpg`
 - Adjust confidence thresholds and filter vehicle classes
-- View class counts, inference latency, and download annotated PNGs or JSON results
+- Click Detect vehicles to view counts and download annotated PNGs or JSON results
+- Reject oversized/corrupt uploads (10 MB, 4096 pixels per side, 4 million pixels total)
 
 ### 3. Run single-image CLI inference
 
@@ -60,7 +61,7 @@ python -m src.vehicle_detection.predict examples/test1.jpg --threshold 0.5 --out
 │   ├── model.py                  # Portable CPU/CUDA Faster R-CNN loader
 │   └── predict.py                # Single-image inference, annotation, and CLI
 ├── evaluation/                   # Standard COCO evaluation & metric tests
-├── docs/                         # Full project audit & documentation (Phase 1–2)
+├── docs/                         # Audit, historical results, reproduction & deployment guides
 ├── notebooks/archive/            # Historical training & testing notebooks
 ├── models/                       # 6 saved Faster R-CNN checkpoints (original, v2–v6)
 ├── examples/                     # Sample test images (test1.jpg ... test4.jpg)

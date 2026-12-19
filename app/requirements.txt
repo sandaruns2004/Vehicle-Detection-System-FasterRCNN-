@@ -1,0 +1,8 @@
+# Streamlit Community Cloud checks the entrypoint directory before the repo root.
+# CPU-only matched PyTorch wheels; no CUDA runtime packages are needed.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.5.1+cpu
+torchvision==0.20.1+cpu
+numpy==2.0.2
+pillow==12.1.0
+streamlit==1.58.0

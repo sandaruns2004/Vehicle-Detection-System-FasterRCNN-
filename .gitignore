@@ -20,3 +20,7 @@ env/
 # Temporary / local run artifacts
 reports/**/*.tmp
 .streamlit/secrets.toml
+
+# CPU test runner cache
+.pytest_cache/
+reports/streamlit_local_check.log

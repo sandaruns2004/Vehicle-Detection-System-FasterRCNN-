@@ -6,13 +6,13 @@ Paths below are relative to the repository root. Cell references use one-based s
 
 | File | Inputs | Work performed | Outputs / consumers |
 |---|---|---|---|
-| [model.ipynb](../model.ipynb) | Local dataset, torchvision pretrained detector | Dataset adapter; 14-output head; freeze/unfreeze setup; ten-epoch Adam training | Original fasterrcnn_resnet50_fpn.pth; consumed by testing.ipynb and version_2.ipynb |
-| [testing.ipynb](../testing.ipynb) | Original checkpoint; local dataset; example path z.jpg | Original-model custom test metric, parameter inspection, plotting | Saved test score and plots; z.jpg is absent from current root |
-| [version_2.ipynb](../version_2.ipynb) | Original checkpoint and dataset at Colab Drive paths | Two four-epoch stages for v2, then deeper four-epoch fine-tuning for v3 | Writes v2 twice and v3 once; v3 feeds version_3.ipynb |
-| [version_3.ipynb](../version_3.ipynb) | Local v3 checkpoint and dataset | Tests v3; four more training epochs; validation and test4.jpg visualization | Writes v4, which feeds version_5.ipynb |
-| [version_5.ipynb](../version_5.ipynb) | Colab Drive v4 and dataset; Drive mount | Three four-epoch stages; custom validation precision/recall; attempted PR sweep | Writes v5 twice and v6 once; v6 feeds version_6.ipynb |
-| [version_6.ipynb](../version_6.ipynb) | Local v6 checkpoint, dataset, test4.jpg | Test-only evaluation and prediction visualization | Saved custom test metrics and plots; no training stage |
-| [Scratch.ipynb](../Scratch.ipynb) | Pretrained ResNet-50; undefined train_dataloader | Hand-written backbone, RPN, anchors, proposals, ROI pooling, head, loss sketches | Saved NameError; no demonstrated checkpoint output |
+| [model.ipynb](../notebooks/archive/model.ipynb) | Local dataset, torchvision pretrained detector | Dataset adapter; 14-output head; freeze/unfreeze setup; ten-epoch Adam training | Original fasterrcnn_resnet50_fpn.pth; consumed by testing.ipynb and version_2.ipynb |
+| [testing.ipynb](../notebooks/archive/testing.ipynb) | Original checkpoint; local dataset; example path z.jpg | Original-model custom test metric, parameter inspection, plotting | Saved test score and plots; z.jpg is absent from current root |
+| [version_2.ipynb](../notebooks/archive/version_2.ipynb) | Original checkpoint and dataset at Colab Drive paths | Two four-epoch stages for v2, then deeper four-epoch fine-tuning for v3 | Writes v2 twice and v3 once; v3 feeds version_3.ipynb |
+| [version_3.ipynb](../notebooks/archive/version_3.ipynb) | Local v3 checkpoint and dataset | Tests v3; four more training epochs; validation and test4.jpg visualization | Writes v4, which feeds version_5.ipynb |
+| [version_5.ipynb](../notebooks/archive/version_5.ipynb) | Colab Drive v4 and dataset; Drive mount | Three four-epoch stages; custom validation precision/recall; attempted PR sweep | Writes v5 twice and v6 once; v6 feeds version_6.ipynb |
+| [version_6.ipynb](../notebooks/archive/version_6.ipynb) | Local v6 checkpoint, dataset, test4.jpg | Test-only evaluation and prediction visualization | Saved custom test metrics and plots; no training stage |
+| [Scratch.ipynb](../notebooks/archive/Scratch.ipynb) | Pretrained ResNet-50; undefined train_dataloader | Hand-written backbone, RPN, anchors, proposals, ROI pooling, head, loss sketches | Saved NameError; no demonstrated checkpoint output |
 
 ## Dependency diagram
 
@@ -78,3 +78,8 @@ Read model.ipynb, then version_2.ipynb, version_3.ipynb, version_5.ipynb, and ve
 Do not use “Run All” as a harmless inspection step: training cells execute and save cells overwrite checkpoint paths. Local and Colab notebooks also require different path setups. A future standalone inference entry point should load the selected checkpoint without running training.
 
 The repeated dataset adapter and evaluation functions should eventually move into shared Python modules. Preserve original notebooks as historical evidence when doing that refactor.
+
+
+## Reorganized paths
+
+Notebook table names above now resolve under notebooks/archive/. Checkpoints are in models/; sample images are in examples/. Shared inference lives in src/vehicle_detection/ and app/streamlit_app.py is the initial dashboard. The original file-role descriptions remain historical evidence. See REPRODUCIBILITY.md for current commands.
